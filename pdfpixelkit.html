@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PdfPixelKit case study, Utsav Rai</title>
+<meta name="description" content="How PdfPixelKit edits PDFs and images inside the browser without uploading them: the problem, the decisions and the results.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><a href="index.html">Utsav Rai</a><div><a href="index.html#work">All work</a><a href="https://pdfpixelkit.com">Open PdfPixelKit</a></div></nav>
+<main>
+<header class="case" style="padding-top:3rem">
+<h1>Editing private files without uploading them</h1>
+<p class="lead" style="margin-top:1.4rem">PdfPixelKit is a set of ten PDF and image tools that do all their work on your own device. I launched it in December 2026 and run it on my own.</p>
+</header>
+<figure class="wide"><img class="shot" src="img/heic.jpg" alt="PdfPixelKit after converting iPhone photos to JPG"><figcaption>Converting iPhone photos to JPG. The files stay in the browser from start to finish.</figcaption></figure>
+
+<div class="case">
+<h2>The problem</h2>
+<p>People often need to shrink a PDF for a visa form or turn an iPhone photo into a JPG. Many free sites do this by sending the file to their server first. For a passport scan or a contract, that's a lot of trust to place in a stranger.</p>
+<p>Modern browsers are powerful enough to do the same work locally. The hard part is making that fast, and making it work with messy real-world files.</p>
+
+<h2>How it works</h2>
+</div>
+<ol class="flow">
+<li><b>You pick a file</b>Read straight from your device</li>
+<li><b>A Web Worker takes over</b>Heavy image work runs in the background, so the page doesn't freeze</li>
+<li><b>WebAssembly does the work</b>The same kind of image compressors that desktop apps use</li>
+<li class="end"><b>You save the result</b>No server ever saw it</li>
+</ol>
+
+<div class="case">
+<h2>Decisions that mattered</h2>
+<h3>Shrink the pictures, leave the text alone</h3>
+<p>The easy way to compress a PDF is to turn every page into a picture. The file gets smaller, but you can no longer select, search or click anything. PdfPixelKit looks inside the PDF and compresses only the images. Text, links and form fields stay as they were. If the result isn't smaller, you get your original back.</p>
+
+<h3>Choose an AI model I'm allowed to sell</h3>
+<p>Background removal uses an AI model that runs on the visitor's device. Several well-known models were ruled out: some don't allow commercial use, and another kept crashing. The one I chose has an open licence. It uses the graphics chip when there is one, and falls back to the processor when there isn't.</p>
+
+<h3>Ask Google Drive for as little as possible</h3>
+<p>The Drive version uses the most limited permission available. It can open only the files you choose, so it can't list or read the rest of your Drive. Results are saved as new files, next to the originals.</p>
+
+<h3>Keep secrets out of the website</h3>
+<p>Payments go through a hosted checkout. Licence keys are checked by a small Cloudflare Worker that validates every request, and there's no secret key in the code for anyone to steal.</p>
+
+<h2>A bug I learned from</h2>
+<p>Converting PDFs was strangely slow: about a second for every page, but only sometimes. My first guess was the memory clean-up code, and it was wrong.</p>
+<p>The real cause was the browser. The PDF library drew each page in step with screen updates, and browsers slow those right down when a tab is in the background. Switching to the library's print mode avoided it, and pages went from about a second to a few milliseconds.</p>
+
+<h2>Results</h2>
+<table>
+<thead><tr><th scope="col">Test</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td>PDF full of photos, recommended setting</td><td>8.5 MB</td><td>371 KB</td></tr>
+<tr><td>Real app help guide, looks the same by eye</td><td>5.7 MB</td><td>561 KB</td></tr>
+<tr><td>iPhone HEIC photo converted to JPG</td><td>9.3 MB</td><td>3.2 MB</td></tr>
+</tbody>
+</table>
+<p style="margin-top:1rem">These are my own tests, so your files will vary. On the live site, a page appeared in 0.76 seconds at phone size.</p>
+
+<h2>What I'd do next</h2>
+<ul>
+<li>Test on more real phones, especially older ones with little memory.</li>
+<li>Let background removal use several processor cores, for people without a fast graphics chip.</li>
+<li>Finish Google's review, so people can right-click a photo in Drive and open it in PdfPixelKit.</li>
+</ul>
+
+<h2>Built with</h2>
+<p>React, TypeScript, Astro and Tailwind CSS, with Web Workers, WebAssembly, pdf-lib, pdf.js and Transformers.js. Hosted on Cloudflare, with payments by Dodo Payments.</p>
+<p><a class="btn" style="color:#fff" href="https://pdfpixelkit.com">Try PdfPixelKit</a><a href="index.html#work">Back to all work</a></p>
+</div>
+</main>
+</div>
+<footer><div class="wrap"><h2>Want to know more?</h2><p>I'm happy to walk you through the code on a call. <a href="mailto:utsavrail13@gmail.com">utsavrail13@gmail.com</a></p></div></footer>
+</body>
+</html>

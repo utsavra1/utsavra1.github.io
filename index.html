@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utsav Rai, junior full-stack developer</title>
+<meta name="description" content="Utsav Rai builds web products with React, TypeScript and Node.js and gets them live. Based in Kathmandu, open to remote junior roles.">
+<link rel="canonical" href="https://utsavra1.github.io/">
+<meta property="og:title" content="Utsav Rai, junior full-stack developer">
+<meta property="og:description" content="Web products and games I've built and put live, with React, TypeScript and Node.js.">
+<meta property="og:url" content="https://utsavra1.github.io/">
+<meta property="og:image" content="https://utsavra1.github.io/img/pdfpixelkit.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+<div class="wrap">
+<nav aria-label="Main"><a href="#top" id="top">Utsav Rai</a><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="https://github.com/utsavra1">GitHub</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+<div>
+<h1>I build web products and get them live.</h1>
+<p class="lead">I'm Utsav, a junior full-stack developer working with React, TypeScript and Node.js. I like the whole job: how it looks, how it works, how people pay for it, and what happens when a file is broken.</p>
+<a class="btn" href="mailto:utsavrail13@gmail.com">Email me</a><a href="#work">See my work</a>
+<p class="now"><b>Now:</b> running PdfPixelKit and Outghost, and looking for a remote internship or junior role. I'm in Kathmandu, Nepal (UTC+5:45).</p>
+</div>
+<div class="demo">
+<h2>Try it: shrink a photo</h2>
+<p>A small version of what my main project does. Your photo never leaves this page.</p>
+<canvas id="photo" width="1280" height="800" role="img" aria-label="The photo being compressed"></canvas>
+<div class="pick"><label class="file">Choose a photo<input type="file" id="file" accept="image/*"></label><button type="button" id="sample">Use the sample</button></div>
+<label class="q">Quality <input type="range" id="quality" min="10" max="95" value="70"></label>
+<output id="result" aria-live="polite">Getting the sample ready…</output>
+</div>
+</header>
+
+<main>
+<section id="work">
+<h2>My main project</h2>
+<article class="main">
+<div class="split">
+<div>
+<h3>PdfPixelKit</h3>
+<p>Ten PDF and image tools that run entirely in your browser. People use tools like these for passports, contracts and family photos, yet many sites ask them to upload those files to a server. This one never does.</p>
+<p>I run it on my own: design, code, payments, search setup and support.</p>
+<p><a href="pdfpixelkit.html">Read the case study</a><br><a href="https://pdfpixelkit.com">Open pdfpixelkit.com</a></p>
+</div>
+<a href="https://pdfpixelkit.com"><img class="shot" src="img/pdfpixelkit.jpg" width="1600" height="1000" alt="PdfPixelKit home page, with the heading Edit PDFs and images without uploading them"></a>
+</div>
+<div class="nums">
+<p><b>8.5 MB to 371 KB</b><span>A test PDF full of photos, on the recommended setting. The text stays selectable.</span></p>
+<p><b>About 0.4 s a photo</b><span>AI background removal on my laptop's graphics chip, after the first download.</span></p>
+<p><b>Live payments</b><span>Monthly and yearly plans, with licence keys checked through a small server.</span></p>
+</div>
+</article>
+</section>
+
+<section>
+<h2>Games I've made</h2>
+<div class="duo">
+<article>
+<a href="https://outghost.app"><img class="shot" src="img/outghost.jpg" width="1200" height="800" loading="lazy" alt="A live typing race in Outghost, with two people and two labelled pace ghosts"></a>
+<h3>Outghost</h3>
+<p>Ten quick skill games where you race a ghost. Every run is saved, so a friend with your link plays the same text or targets against you, move for move. Live since December 2026.</p>
+<ul><li>Up to eight people can race live, and the server decides the places.</li><li>The browser never sends a score. The server works it out and refuses runs that no person could play.</li><li>In a load test on my laptop, one server handled 2,000 simulated players at once.</li><li>The games are available in seven languages.</li></ul>
+<p class="tech">Next.js, React, TypeScript, Node.js, Fastify, WebSockets, PostgreSQL, Cloudflare Workers</p>
+<p class="go"><a href="https://outghost.app">Play Outghost</a></p>
+</article>
+<article>
+<img class="shot" src="img/potlings.jpg" width="1200" height="800" loading="lazy" alt="Cover art for Potlings, a cozy garden puzzle game">
+<h3>Potlings</h3>
+<p>A cozy garden puzzle. Drag a pot and its vine grows until something blocks it, so the order you grow them in matters. Finished, but not released yet.</p>
+<ul><li>96 levels, 180 daily puzzles and a big garden to build and decorate.</li><li>Automatic tests prove that every level can be solved.</li><li>There are no image or sound files. Everything is drawn and played by code, so the zipped game is only 73 KB.</li></ul>
+<p class="tech">JavaScript with no libraries, HTML, CSS</p>
+</article>
+</div>
+</section>
+
+<section>
+<h2>More projects</h2>
+<div class="list">
+
+<article class="item"><aside><h3>Project management system</h3>Leaflet Digital, team project<br>Sep to Oct 2026</aside><div>
+<p>A tool for managing projects, people, files and approvals, built with other interns. Six of my pull requests were merged.</p>
+<ul><li>I built sign-up, login and token-based sessions, with rate limiting to slow down password guessing.</li><li>I built user management and the admin features.</li><li>On the front end, I built the audit log, approval and file upload screens.</li></ul>
+<p class="tech">React, Express, TypeScript, PostgreSQL, TypeORM</p><p class="go"><a href="https://github.com/Swornadt/project-management-system">View the code</a></p></div></article>
+
+<article class="item"><aside><h3>NutriDash</h3>Team of two<br>Jun to Aug 2026</aside><div>
+<p>Food ordering that also looks after your health. Every dish gets a score from 0 to 100 based on your own goals, and you're warned before you order something you're allergic to.</p>
+<ul><li>Three kinds of user: customers, restaurant admins and super admins.</li><li>I set up the Next.js front end, and wrote about half of the project's commits.</li><li>I prepared it for a small free server: a lighter build that needs less memory, and a built-in cache for when Redis isn't available.</li></ul>
+<p class="tech">Next.js, NestJS, TypeScript, PostgreSQL, Prisma, Stripe</p><p class="go"><a href="https://github.com/utsavra1/Nutridash">View the code</a></p></div></article>
+
+<article class="item"><aside><h3>Online shop</h3>Solo<br>May 2026</aside><div>
+<p>A complete shop with a customer side and an admin side, using eSewa, a popular Nepali payment service, in test mode.</p>
+<ul><li>Customers filter products, fill a cart, place orders and leave reviews.</li><li>Admins manage products, categories and orders.</li><li>New orders and stock changes are sent live through WebSockets, with no page refresh.</li></ul>
+<p class="tech">Next.js, Express, TypeScript, PostgreSQL, TypeORM, Socket.IO</p><p class="go"><a href="https://github.com/utsavra1/e_commerce">View the code</a></p></div></article>
+
+<article class="item"><aside><h3>Role-based CMS</h3>Solo<br>Aug 2026</aside><div>
+<p>A publishing system for teams where not everyone should be able to press "publish".</p>
+<ul><li>Each editor gets their own mix of six permissions, such as edit, approve or publish.</li><li>Articles move from draft to review to published. A rejection always records why.</li><li>Editors join through email invitations that expire.</li></ul>
+<p class="tech">Node.js, Express, PostgreSQL, Sequelize, React, Swagger</p><p class="go"><a href="https://github.com/utsavra1/RBAC-CMS---Role-Based-Content-Management-System">View the code</a></p></div></article>
+
+<article class="item"><aside><h3>Clinic management system</h3>Apr 2025</aside><div>
+<p>Patients book, move and cancel appointments. Doctors set their own time slots, write notes and see a patient's history.</p>
+<p class="tech">Python, Django, SQLite, MongoDB</p></div></article>
+</div>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<div class="list">
+<div class="item"><aside><h3>Backend Developer Intern</h3>Leaflet Digital Solutions, remote<br>Jul to Nov 2026</aside><div><p>Worked remotely with other interns on the project management system above, using Git branches and pull requests. I took features from the database through the API to the screen.</p></div></div>
+<div class="item"><aside><h3>Front-End and Back-End Trainee</h3>Leaflet Digital Solutions<br>Apr to Jun 2026</aside><div><p>Completed a training programme with the company's senior developers, which led to the internship. I built a movie booking app and a movie wishlist app, front end and back end.</p></div></div>
+<div class="item"><aside><h3>UI/UX Design Intern</h3>Armis Tech, Lalitpur<br>Nov 2024 to Jan 2025</aside><div><p>Designed web and mobile app screens with a team and project lead, and delivered them on schedule.</p></div></div>
+</div>
+</section>
+
+<section>
+<h2>What I work with</h2>
+<div class="skills">
+<div><h3>Front end</h3><p>React, Next.js, TypeScript, Tailwind CSS, Astro, responsive and accessible layouts</p></div>
+<div><h3>Back end</h3><p>Node.js, Express, NestJS, Django, REST APIs, PostgreSQL, Prisma, TypeORM, WebSockets</p></div>
+<div><h3>Design and tools</h3><p>Figma, Git and GitHub, Cloudflare Workers, Swagger</p></div>
+</div>
+</section>
+
+<section id="about" class="split">
+<img class="shot" src="img/starfall.jpg" width="1200" height="675" loading="lazy" alt="Artwork for my Roblox game, Starfall Ranch">
+<div>
+<h2>About me</h2>
+<p>I've interned in both design and back-end development, so I'm comfortable on either side of the screen. I studied BSc (Hons) Computing at Islington College, a London Metropolitan University programme, from 2022 to 2025.</p>
+<p>For fun, I'm making a Roblox game called Starfall Ranch. Meteors crash, you rescue the creature inside, and race it home before another player bumps you.</p>
+</div>
+</section>
+</main>
+</div>
+
+<footer id="contact"><div class="wrap"><h2>Have a junior role or internship?</h2><p>Tell me what your team is building. I'm happy to walk you through any project here, including the parts that went wrong.</p><p><a href="mailto:utsavrail13@gmail.com">utsavrail13@gmail.com</a></p></div></footer>
+<script src="demo.js"></script>
+</body>
+</html>
