@@ -3,19 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PdfPixelKit case study, Utsav Rai</title>
-<meta name="description" content="How PdfPixelKit edits PDFs and images inside the browser without uploading them: the problem, the decisions and the results.">
+<title>PdfPixelKit case study | Utsav Rai</title>
+<meta name="description" content="How Utsav Rai built PdfPixelKit, which edits PDFs and images inside the browser without uploading them: the problem, the decisions and the results.">
+<link rel="canonical" href="https://utsavra1.github.io/pdfpixelkit.html">
+<meta name="author" content="Utsav Rai">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1030">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Utsav Rai">
+<meta property="og:title" content="PdfPixelKit case study by Utsav Rai">
+<meta property="og:description" content="Editing PDFs and photos in the browser without uploading them: the problem, the decisions and the results.">
+<meta property="og:url" content="https://utsavra1.github.io/pdfpixelkit.html">
+<meta property="og:image" content="https://utsavra1.github.io/img/pdfpixelkit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Editing private files without uploading them",
+  "image": "https://utsavra1.github.io/img/pdfpixelkit.jpg",
+  "dateModified": "2026-12-25",
+  "mainEntityOfPage": "https://utsavra1.github.io/pdfpixelkit.html",
+  "author": { "@type": "Person", "@id": "https://utsavra1.github.io/#person", "name": "Utsav Rai", "url": "https://utsavra1.github.io/" }
+}
+</script>
 </head>
 <body>
-<div class="wrap">
-<nav aria-label="Main"><a href="index.html">Utsav Rai</a><div><a href="index.html#work">All work</a><a href="https://pdfpixelkit.com">Open PdfPixelKit</a></div></nav>
+<nav class="top" aria-label="Main"><a href="./">Utsav Rai</a><a href="./#work">All work</a><a href="https://pdfpixelkit.com">Open PdfPixelKit</a></nav>
 <main>
-<header class="case" style="padding-top:3rem">
+<header class="case">
 <h1>Editing private files without uploading them</h1>
-<p class="lead" style="margin-top:1.4rem">PdfPixelKit is a set of ten PDF and image tools that do all their work on your own device. I launched it in December 2026 and run it on my own.</p>
+<p class="lead">PdfPixelKit is a set of ten PDF and image tools that do all their work on your own device. I launched it in December 2026 and run it on my own.</p>
 </header>
-<figure class="wide"><img class="shot" src="img/heic.jpg" alt="PdfPixelKit after converting iPhone photos to JPG"><figcaption>Converting iPhone photos to JPG. The files stay in the browser from start to finish.</figcaption></figure>
+<figure><img src="img/heic.jpg" width="1260" height="800" alt="PdfPixelKit after converting iPhone photos to JPG"><figcaption>Converting iPhone photos to JPG. The files stay in the browser from start to finish.</figcaption></figure>
 
 <div class="case">
 <h2>The problem</h2>
@@ -50,14 +76,14 @@
 <p>The real cause was the browser. The PDF library drew each page in step with screen updates, and browsers slow those right down when a tab is in the background. Switching to the library's print mode avoided it, and pages went from about a second to a few milliseconds.</p>
 
 <h2>Results</h2>
-<table>
+<div class="scroll"><table>
 <thead><tr><th scope="col">Test</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
 <tbody>
 <tr><td>PDF full of photos, recommended setting</td><td>8.5 MB</td><td>371 KB</td></tr>
 <tr><td>Real app help guide, looks the same by eye</td><td>5.7 MB</td><td>561 KB</td></tr>
 <tr><td>iPhone HEIC photo converted to JPG</td><td>9.3 MB</td><td>3.2 MB</td></tr>
 </tbody>
-</table>
+</table></div>
 <p style="margin-top:1rem">These are my own tests, so your files will vary. On the live site, a page appeared in 0.76 seconds at phone size.</p>
 
 <h2>What I'd do next</h2>
@@ -69,10 +95,9 @@
 
 <h2>Built with</h2>
 <p>React, TypeScript, Astro and Tailwind CSS, with Web Workers, WebAssembly, pdf-lib, pdf.js and Transformers.js. Hosted on Cloudflare, with payments by Dodo Payments.</p>
-<p><a class="btn" style="color:#fff" href="https://pdfpixelkit.com">Try PdfPixelKit</a><a href="index.html#work">Back to all work</a></p>
+<p class="go"><a class="btn" href="https://pdfpixelkit.com">Try PdfPixelKit</a><a class="btn quiet" href="./#work">Back to all work</a></p>
 </div>
 </main>
-</div>
-<footer><div class="wrap"><h2>Want to know more?</h2><p>I'm happy to walk you through the code on a call. <a href="mailto:utsavrail13@gmail.com">utsavrail13@gmail.com</a></p></div></footer>
+<footer class="short"><div class="wrap"><h2>Want to know more?</h2><p>I'm happy to walk you through the code on a call. <a href="mailto:utsavrail13@gmail.com">utsavrail13@gmail.com</a></p></div></footer>
 </body>
 </html>
